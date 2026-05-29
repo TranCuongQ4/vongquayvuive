@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Vòng Quay Vui Vẻ</title>
+    <link rel="stylesheet" href="style.css">
+<base target="_blank">
+</head>
+<body>
+    <div class="main-container">
+        <!-- Tiêu đề -->
+        <h1 class="title">Vòng Quay Vui Vẻ</h1>
+
+        <!-- Khung vòng quay -->
+        <div class="wheel-frame">
+            <canvas id="wheelCanvas" width="400" height="400"></canvas>
+            <!-- Mũi tên chỉ hướng 3 giờ -->
+            <div class="arrow"></div>
+        </div>
+
+        <!-- Nút điều khiển -->
+        <div class="controls">
+            <div class="dropdown-container">
+                <button id="selectFrameBtn" class="btn btn-select">Chọn Khung</button>
+                <div id="dropdownMenu" class="dropdown-menu">
+                    <div class="dropdown-item" data-value="2">2</div>
+                    <div class="dropdown-item" data-value="3">3</div>
+                    <div class="dropdown-item" data-value="4">4</div>
+                    <div class="dropdown-item" data-value="5">5</div>
+                    <div class="dropdown-item" data-value="6">6</div>
+                    <div class="dropdown-item" data-value="7">7</div>
+                    <div class="dropdown-item" data-value="8">8</div>
+                    <div class="dropdown-item" data-value="9">9</div>
+                    <div class="dropdown-item" data-value="10">10</div>
+                    <div class="dropdown-item" data-value="11">11</div>
+                    <div class="dropdown-item" data-value="12">12</div>
+                </div>
+            </div>
+            <button id="spinBtn" class="btn btn-spin">Quay</button>
+            <button id="huongDanBtn" class="btn btn-huongdan">Hướng Dẫn</button>
+        </div>
+
+        <!-- Khung nhập liệu -->
+        <div id="inputGrid" class="input-grid"></div>
+
+        <!-- Footer -->
+        <div class="footer">Thiết Kế Trần Cường - Zalo: 0907860662</div>
+    </div>
+
+    <!-- Modal thông báo kết quả -->
+    <div id="resultModal" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-content">
+                <p id="resultText"></p>
+            </div>
+            <button id="okBtn" class="btn btn-ok">OK</button>
+        </div>
+    </div>
+
+    <!-- Modal chỉnh sửa nội dung ô -->
+    <div id="editModal" class="modal-overlay">
+        <div class="modal edit-modal">
+            <div class="modal-content">
+                <p>Nhập nội dung mới:</p>
+                <input type="text" id="editInput" maxlength="20" placeholder="Nhập nội dung...">
+            </div>
+            <div class="modal-buttons">
+                <button id="saveEditBtn" class="btn btn-ok">Lưu</button>
+                <button id="cancelEditBtn" class="btn btn-cancel">Hủy</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Hướng Dẫn -->
+    <div id="huongDanModal" class="modal-overlay">
+        <div class="modal huongdan-modal">
+            <div class="modal-content">
+                <p class="huongdan-title">Hướng Dẫn Sử Dụng</p>
+                <p class="huongdan-text">Nhấn vào Chọn Khung để chọn số thích hợp từ 2 tới 12</p>
+				<p class="huongdan-text">Nhấn vào từng ô số để thay đổi nội dung theo ý của bạn</p>
+				<p class="huongdan-text">Sau Khi thay đổi nội dung nhấn Quay để vòng quay tự chạy tới những yêu cầu của bạn nhé</p>
+				<p class="huongdan-text">Chúc Vui Vẻ Với Vòng Quay Này Nha</p>
+				<p class="huongdan-title">Trần Cường Cảm Ơn Tin Tưởng Sử Dụng Web App Của Mình</p>
+            </div>
+            <button id="daHieuBtn" class="btn btn-dahieu">Đã Hiểu</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="huongdan.js"></script>
+</body>
+</html>

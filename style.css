@@ -1,0 +1,544 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+}
+
+html, body {
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+}
+
+body {
+    background-color: #ffcccc;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    border: 3px solid #ffffff;
+}
+
+.main-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 375px;
+    height: 640px;
+    padding: 4px 0;
+    max-width: 375px;
+}
+
+/* Tiêu đề chớp nhẹ */
+.title {
+    color: #ffffff;
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    margin-bottom: 6px;
+    animation: blink 2s ease-in-out infinite;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+/* Khung vòng quay */
+.wheel-frame {
+    position: relative;
+    width: calc(100% - 12px);
+    max-width: 363px;
+    aspect-ratio: 1 / 1;
+    background-color: #ffffff;
+    border: 3px solid #daa520;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    margin-bottom: 6px;
+    flex-shrink: 0;
+}
+
+#wheelCanvas {
+    width: calc(100% - 24px);
+    height: calc(100% - 24px);
+    border-radius: 50%;
+    animation: wheelGlow 2s ease-in-out infinite;
+}
+
+/* Hiệu ứng viền chớp vàng gold cho vòng tròn */
+@keyframes wheelGlow {
+    0%, 100% {
+        box-shadow: 
+            0 0 5px rgba(218,165,32,0.5),
+            0 0 10px rgba(218,165,32,0.3),
+            0 0 15px rgba(218,165,32,0.2),
+            inset 0 0 5px rgba(218,165,32,0.3);
+    }
+    50% {
+        box-shadow: 
+            0 0 15px rgba(218,165,32,0.9),
+            0 0 30px rgba(218,165,32,0.6),
+            0 0 45px rgba(218,165,32,0.4),
+            inset 0 0 15px rgba(218,165,32,0.5);
+    }
+}
+
+/* Mũi tên vàng gold - XOAY VÀO TRONG */
+.arrow {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0;
+    height: 0;
+    border-top: 14px solid transparent;
+    border-bottom: 14px solid transparent;
+    border-right: 26px solid #daa520;
+    border-left: none;
+    filter: drop-shadow(-2px 2px 3px rgba(0,0,0,0.3));
+    z-index: 10;
+}
+
+.arrow::after {
+    content: '';
+    position: absolute;
+    left: 4px;
+    top: -11px;
+    width: 0;
+    height: 0;
+    border-top: 11px solid transparent;
+    border-bottom: 11px solid transparent;
+    border-right: 21px solid #daa520;
+    border-left: none;
+}
+
+/* Nút điều khiển - 3D nổi */
+.controls {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 4px;
+    position: relative;
+    z-index: 100;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.btn {
+    padding: 8px 14px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+    position: relative;
+    top: 0;
+}
+
+/* Button 3D effect */
+.btn-select {
+    background: linear-gradient(180deg, #5ba3e8 0%, #4a90d9 50%, #357abd 100%);
+    color: white;
+    box-shadow: 
+        0 5px 0 #2a5f8a,
+        0 7px 8px rgba(0,0,0,0.3),
+        inset 0 1px 0 rgba(255,255,255,0.3);
+    text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+}
+
+.btn-select:hover {
+    background: linear-gradient(180deg, #6bb3f8 0%, #5aa0e9 50%, #4688c7 100%);
+    transform: translateY(-2px);
+    box-shadow: 
+        0 7px 0 #2a5f8a,
+        0 9px 12px rgba(0,0,0,0.35),
+        inset 0 1px 0 rgba(255,255,255,0.3);
+}
+
+.btn-select:active {
+    transform: translateY(4px);
+    box-shadow: 
+        0 2px 0 #2a5f8a,
+        0 4px 6px rgba(0,0,0,0.3),
+        inset 0 1px 0 rgba(255,255,255,0.2);
+}
+
+.btn-spin {
+    background: linear-gradient(180deg, #ff6b6b 0%, #e74c3c 50%, #c0392b 100%);
+    color: white;
+    box-shadow: 
+        0 5px 0 #8b2a1f,
+        0 7px 8px rgba(0,0,0,0.3),
+        inset 0 1px 0 rgba(255,255,255,0.3);
+    text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+}
+
+.btn-spin:hover {
+    background: linear-gradient(180deg, #ff7b7b 0%, #f05c4c 50%, #d04a3a 100%);
+    transform: translateY(-2px);
+    box-shadow: 
+        0 7px 0 #8b2a1f,
+        0 9px 12px rgba(0,0,0,0.35),
+        inset 0 1px 0 rgba(255,255,255,0.3);
+}
+
+.btn-spin:active {
+    transform: translateY(4px);
+    box-shadow: 
+        0 2px 0 #8b2a1f,
+        0 4px 6px rgba(0,0,0,0.3),
+        inset 0 1px 0 rgba(255,255,255,0.2);
+}
+
+.btn-spin:disabled {
+    background: linear-gradient(180deg, #bdc3c7 0%, #95a5a6 100%);
+    box-shadow: 
+        0 4px 0 #7f8c8d,
+        0 6px 8px rgba(0,0,0,0.2);
+    cursor: not-allowed;
+    transform: none;
+    opacity: 0.7;
+}
+
+.btn-huongdan {
+    background: linear-gradient(180deg, #2ecc71 0%, #27ae60 50%, #1e8449 100%);
+    color: white;
+    box-shadow: 
+        0 5px 0 #145a32,
+        0 7px 8px rgba(0,0,0,0.3),
+        inset 0 1px 0 rgba(255,255,255,0.3);
+    text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+}
+
+.btn-huongdan:hover {
+    background: linear-gradient(180deg, #3ddc81 0%, #37be70 50%, #2e9459 100%);
+    transform: translateY(-2px);
+    box-shadow: 
+        0 7px 0 #145a32,
+        0 9px 12px rgba(0,0,0,0.35),
+        inset 0 1px 0 rgba(255,255,255,0.3);
+}
+
+.btn-huongdan:active {
+    transform: translateY(4px);
+    box-shadow: 
+        0 2px 0 #145a32,
+        0 4px 6px rgba(0,0,0,0.3),
+        inset 0 1px 0 rgba(255,255,255,0.2);
+}
+
+/* Dropdown menu */
+.dropdown-container {
+    position: relative;
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    background-color: #ffffff;
+    border: 2px solid #daa520;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    display: none;
+    flex-direction: column;
+    min-width: 100%;
+    overflow: hidden;
+    z-index: 200;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.dropdown-menu.show {
+    display: flex;
+}
+
+.dropdown-item {
+    padding: 8px 18px;
+    text-align: center;
+    cursor: pointer;
+    font-weight: bold;
+    color: #333;
+    transition: background-color 0.2s;
+    border-bottom: 1px solid #eee;
+}
+
+.dropdown-item:last-child {
+    border-bottom: none;
+}
+
+.dropdown-item:hover {
+    background-color: #fff3cd;
+    color: #daa520;
+}
+
+/* Khung nhập liệu */
+.input-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    width: calc(100% - 12px);
+    max-width: 363px;
+    flex-shrink: 0;
+    margin-bottom: 2px;
+    overflow: visible;
+}
+
+.input-box {
+    background-color: #ffffff;
+    border: 2px solid #daa520;
+    border-radius: 6px;
+    padding: 5px 2px;
+    text-align: center;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 0.7rem;
+    color: #333;
+    transition: all 0.3s ease;
+    min-height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    word-break: break-word;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+    flex-direction: column;
+    line-height: 1.2;
+}
+
+.input-box:hover {
+    background-color: #fff8e1;
+    transform: scale(1.05);
+    box-shadow: 0 5px 12px rgba(0,0,0,0.15);
+}
+
+.input-box .box-number {
+    display: block;
+    font-size: 0.55rem;
+    color: #888;
+    margin-bottom: 1px;
+}
+
+.input-box .box-content {
+    display: block;
+    font-size: 0.7rem;
+    color: #333;
+}
+
+/* Footer */
+.footer {
+    color: #daa520;
+    font-size: 0.65rem;
+    font-weight: bold;
+    text-align: center;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    flex-shrink: 0;
+    padding: 2px 0;
+    margin-top: 4px;
+}
+
+/* Modal thông báo */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.6);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-overlay.show {
+    display: flex;
+}
+
+.modal {
+    background-color: #20b2aa;
+    border: 4px solid #ffffff;
+    border-radius: 20px;
+    padding: 20px 25px;
+    text-align: center;
+    box-shadow: 0 0 20px rgba(255,255,255,0.5);
+    animation: borderBlink 1s ease-in-out infinite;
+    max-width: 300px;
+    width: 85%;
+}
+
+@keyframes borderBlink {
+    0%, 100% { box-shadow: 0 0 20px rgba(255,255,255,0.5), 0 0 0 4px #ffffff; }
+    50% { box-shadow: 0 0 30px rgba(255,255,255,0.8), 0 0 0 4px #ffffff; }
+}
+
+.modal-content p {
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: bold;
+    margin-bottom: 18px;
+    line-height: 1.5;
+}
+
+.btn-ok {
+    background: linear-gradient(180deg, #ffffff 0%, #f0f0f0 100%);
+    color: #20b2aa;
+    padding: 6px 28px;
+    font-size: 0.9rem;
+    box-shadow: 
+        0 4px 0 #cccccc,
+        0 6px 8px rgba(0,0,0,0.2),
+        inset 0 1px 0 rgba(255,255,255,0.5);
+    border-radius: 10px;
+}
+
+.btn-ok:hover {
+    background: linear-gradient(180deg, #ffffff 0%, #e8e8e8 100%);
+    transform: translateY(-1px);
+    box-shadow: 
+        0 5px 0 #cccccc,
+        0 7px 10px rgba(0,0,0,0.25);
+}
+
+.btn-ok:active {
+    transform: translateY(3px);
+    box-shadow: 
+        0 1px 0 #cccccc,
+        0 3px 5px rgba(0,0,0,0.2);
+}
+
+/* Modal chỉnh sửa */
+.edit-modal {
+    background-color: #ffffff;
+    border: 3px solid #daa520;
+    animation: none;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.edit-modal .modal-content p {
+    color: #333;
+    font-size: 1rem;
+    margin-bottom: 12px;
+}
+
+#editInput {
+    width: 100%;
+    padding: 8px;
+    font-size: 0.9rem;
+    border: 2px solid #daa520;
+    border-radius: 8px;
+    outline: none;
+    text-align: center;
+    -webkit-user-select: text;
+    -moz-user-select: text;
+    -ms-user-select: text;
+    user-select: text;
+}
+
+#editInput:focus {
+    border-color: #4a90d9;
+    box-shadow: 0 0 8px rgba(74,144,217,0.3);
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 12px;
+}
+
+.btn-cancel {
+    background: linear-gradient(180deg, #a0a0a0 0%, #95a5a6 100%);
+    color: white;
+    padding: 6px 20px;
+    font-size: 0.9rem;
+    box-shadow: 
+        0 4px 0 #6c7a7b,
+        0 6px 8px rgba(0,0,0,0.2),
+        inset 0 1px 0 rgba(255,255,255,0.3);
+    border-radius: 10px;
+}
+
+.btn-cancel:hover {
+    background: linear-gradient(180deg, #b0b0b0 0%, #a5b5b6 100%);
+    transform: translateY(-1px);
+    box-shadow: 
+        0 5px 0 #6c7a7b,
+        0 7px 10px rgba(0,0,0,0.25);
+}
+
+.btn-cancel:active {
+    transform: translateY(3px);
+    box-shadow: 
+        0 1px 0 #6c7a7b,
+        0 3px 5px rgba(0,0,0,0.2);
+}
+
+/* Modal Hướng Dẫn */
+.huongdan-modal {
+    background-color: #27ae60;
+    border: 4px solid #ffffff;
+    animation: none;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    max-width: 320px;
+    width: 85%;
+    padding: 20px 25px;
+}
+
+.huongdan-modal .modal-content {
+    margin-bottom: 20px;
+}
+
+.huongdan-title {
+    color: #ffd700 !important;
+    font-size: 1.2rem !important;
+    font-weight: bold;
+    margin-bottom: 15px !important;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.huongdan-text {
+    color: #ffffff !important;
+    font-size: 0.95rem !important;
+    font-weight: normal;
+    line-height: 1.6;
+}
+
+.btn-dahieu {
+    background: linear-gradient(180deg, #ffd700 0%, #daa520 50%, #b8860b 100%);
+    color: #333;
+    padding: 8px 30px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    box-shadow: 
+        0 5px 0 #8b6914,
+        0 7px 10px rgba(0,0,0,0.3),
+        inset 0 1px 0 rgba(255,255,255,0.4);
+    border-radius: 12px;
+}
+
+.btn-dahieu:hover {
+    background: linear-gradient(180deg, #ffe135 0%, #e8b923 50%, #c8960c 100%);
+    transform: translateY(-2px);
+    box-shadow: 
+        0 7px 0 #8b6914,
+        0 9px 12px rgba(0,0,0,0.35);
+}
+
+.btn-dahieu:active {
+    transform: translateY(3px);
+    box-shadow: 
+        0 2px 0 #8b6914,
+        0 4px 6px rgba(0,0,0,0.3);
+}
